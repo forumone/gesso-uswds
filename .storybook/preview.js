@@ -42,22 +42,10 @@ const preview = {
     controls: {
       disableSaveFromUI: true,
     },
-    layout: 'fullscreen',
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        order: [
-          'Global',
-          ['Color Palette', '*'],
-          'USWDS',
-          'Layouts',
-          'Components',
-          'Templates',
-          'Pages',
-        ],
-        includeName: true,
-      },
+    docs: {
+      codePanel: false,
     },
+    layout: 'fullscreen',
   },
 };
 export default preview;
