@@ -12,23 +12,17 @@ import heroData from '../../uswds/usa-hero/usa-hero.yml';
 import '../../uswds/usa-hero/usa-hero.stories.jsx';
 import '../../layouts/page-section/page-section.stories.jsx';
 import '../../layouts/grid/grid.stories.jsx';
+import componentInfo from './homepage.component.yml';
+import getArgTypesFromComponent from '../../../.storybook/getArgTypesFromComponent.js';
 
 const settings = {
   title: 'Templates/Homepage',
   decorators: [withGlobalWrapper],
-  parameters: {
-    controls: {
-      include: [
-        'is_published',
-        'show_admin_info',
-        'hero_image',
-        'hero_title',
-        'hero_summary',
-        'hero_button_text',
-        'homepage_grid_title',
-        'homepage_grid_content',
-      ],
-    },
+  argTypes: {
+    ...getArgTypesFromComponent(componentInfo, {
+      hideArgs: globalData,
+      hide: ['title_prefix', 'title_suffix', 'admin_info'],
+    }),
   },
 };
 

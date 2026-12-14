@@ -13,7 +13,10 @@ import getArgTypesFromComponent from '../../../.storybook/getArgTypesFromCompone
 const settings = {
   title: 'USWDS/Search',
   argTypes: {
-    ...getArgTypesFromComponent(componentInfo),
+    ...getArgTypesFromComponent(componentInfo, {
+      hideArgs: globalData,
+      hide: ['image_path'],
+    }),
   },
   decorators: [withGlobalWrapper],
   parameters: {
