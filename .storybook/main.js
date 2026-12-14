@@ -209,5 +209,20 @@ const config = {
 
     return webpackConfig;
   },
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Global',
+        ['Color Palette', '*'],
+        'USWDS',
+        'Layouts',
+        'Components',
+        'Templates',
+        'Pages',
+      ],
+      includeNames: true,
+    },
+  ],
 };
 export default config;
