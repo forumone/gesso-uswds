@@ -12,7 +12,7 @@ import getArgTypesFromComponent from '../../../.storybook/getArgTypesFromCompone
 const settings = {
   title: 'USWDS/Header',
   argTypes: {
-    ...getArgTypesFromComponent(componentInfo),
+    ...getArgTypesFromComponent(componentInfo, { hide: ['is_extended'] }),
   },
   parameters: {
     docs: {
@@ -20,9 +20,6 @@ const settings = {
         component:
           'See https://designsystem.digital.gov/components/header/ and https://components.designsystem.digital.gov/components/detail/header--default.html.',
       },
-    },
-    controls: {
-      exclude: ['is_extended'],
     },
   },
 };

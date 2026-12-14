@@ -10,7 +10,10 @@ import getArgTypesFromComponent from '../../../.storybook/getArgTypesFromCompone
 const settings = {
   title: 'USWDS/Banner',
   argTypes: {
-    ...getArgTypesFromComponent(componentInfo),
+    ...getArgTypesFromComponent(componentInfo, {
+      hideArgs: globalData,
+      hide: ['image_path'],
+    }),
   },
   parameters: {
     docs: {

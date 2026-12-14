@@ -17,7 +17,7 @@ const settings = {
   title: 'Components/Card',
   decorators: [withGlobalWrapper],
   argTypes: {
-    ...getArgTypesFromComponent(componentInfo),
+    ...getArgTypesFromComponent(componentInfo, { hideArgs: globalData }),
   },
 };
 

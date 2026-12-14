@@ -11,7 +11,10 @@ import getArgTypesFromComponent from '../../../.storybook/getArgTypesFromCompone
 const settings = {
   title: 'USWDS/Modal',
   argTypes: {
-    ...getArgTypesFromComponent(componentInfo),
+    ...getArgTypesFromComponent(componentInfo, {
+      hideArgs: globalData,
+      hide: ['image_path'],
+    }),
   },
   decorators: Story => (
     <div className="l-constrain u-spaced-05">
