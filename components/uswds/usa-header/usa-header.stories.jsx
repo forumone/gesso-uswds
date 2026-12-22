@@ -1,4 +1,3 @@
-import React from 'react';
 import ReactDOMServer from 'react-dom/server';
 import parse from 'html-react-parser';
 
@@ -6,14 +5,14 @@ import twigTemplate from './usa-header.twig';
 import { NavBar } from '../usa-navbar/usa-navbar.stories.jsx';
 import { Nav } from '../usa-nav/usa-nav.stories.jsx';
 import data from './usa-header.yml';
-import '../../../source/01-global/uswds/uswds.es6';
+import '../../../source/01-global/uswds/uswds.source';
 import componentInfo from './usa-header.component.yml';
 import getArgTypesFromComponent from '../../../.storybook/getArgTypesFromComponent.js';
 
 const settings = {
   title: 'USWDS/Header',
   argTypes: {
-    ...getArgTypesFromComponent(componentInfo),
+    ...getArgTypesFromComponent(componentInfo, { hide: ['is_extended'] }),
   },
   parameters: {
     docs: {
@@ -21,9 +20,6 @@ const settings = {
         component:
           'See https://designsystem.digital.gov/components/header/ and https://components.designsystem.digital.gov/components/detail/header--default.html.',
       },
-    },
-    controls: {
-      exclude: ['is_extended'],
     },
   },
 };
