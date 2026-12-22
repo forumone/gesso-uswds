@@ -1,0 +1,26 @@
+<ol class="gesso-storybook-constrains">
+  {% apply spaceless %}
+    {% for name, constrain in gesso.constrains %}
+      {% set label = '' %}
+      {% set width = constrain %}
+      {# Constrains using a USWDS units() token take the pixel fallback of the matching breakpoint #}
+      {% if constrain starts with 'units(' %}
+        {% set label = constrain %}
+        {% set token = constrain|replace({'units(': '', ')': ''}) %}
+        {% set width = gesso.breakpoints[token]['fallback'] %}
+      {% endif %}
+      {% set pixels = width|replace({'px': ''}) %}
+      {% set remValue = pixels / (gesso.typography['base-font-size']|replace({'px': ''})) %}
+      <li class="gesso-storybook-constrains__item">
+        <div class="gesso-storybook-constrains__label">
+          <span class="gesso-storybook-constrains__name">{{ name|trim }}</span>
+          <span class="gesso-storybook-constrains__value">{{ width }} / {{ remValue|round(2) }}rem</span>
+          {% if label is not empty %}
+            <code>{{ label }}</code>
+          {% endif %}
+        </div>
+        <div class="gesso-storybook-constrains__bar" style="inline-size: {{ width }};"></div>
+      </li>
+    {% endfor %}
+  {% endapply %}
+</ol>
